@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080b16">
+  <meta name="theme-color" content="#0b0e14">
   <meta name="description" content="Aayush Marasini — student, creative web designer and future developer.">
 
   <title>Aayush Marasini — Digital Portfolio</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
@@ -21,14 +21,8 @@
   <div class="scroll-progress" aria-hidden="true"></div>
 
   <div class="ambient" aria-hidden="true">
-    <div class="orb orb-a"></div>
-    <div class="orb orb-b"></div>
-    <div class="orb orb-c"></div>
-    <div class="grid-floor"></div>
   </div>
 
-  <div class="cursor-dot" aria-hidden="true"></div>
-  <div class="cursor-ring" aria-hidden="true"></div>
 
   <!-- INTRO SCREEN -->
   <section class="intro" id="intro" aria-label="Portfolio introduction">
@@ -41,26 +35,24 @@
     <div class="intro-shade"></div>
 
     <div class="intro-content">
+      <p class="eyebrow reveal-in"><span class="eyebrow-line"></span>PERSONAL PORTFOLIO / 2026</p>
 
-      <p class="eyebrow">
-        <span class="eyebrow-line"></span>
-        PERSONAL PORTFOLIO / 2026
-      </p>
+      <div class="boot" aria-hidden="true">
+        <p>&gt; initializing portfolio...</p>
+        <p>&gt; loading creativity.exe</p>
+        <p>&gt; status: <b>ready</b></p>
+      </div>
+      <div class="boot-bar" aria-hidden="true"><span></span></div>
 
-      <p class="intro-kicker">A DIGITAL SPACE BY</p>
+      <p class="intro-kicker reveal-in" style="--t:2.5s">A DIGITAL SPACE BY</p>
+      <h1 class="glitch reveal-in" style="--t:2.7s" data-text="AAYUSH MARASINI">AAYUSH <span>MARASINI</span></h1>
+      <p class="intro-subtitle reveal-in" style="--t:3s">Curiosity into creativity. Ideas into experiences.</p>
 
-      <h1>AAYUSH <span>MARASINI</span></h1>
-
-      <p class="intro-subtitle">
-        Curiosity into creativity. Ideas into experiences.
-      </p>
-
-      <button class="button button-primary" id="enterButton" type="button">
+      <button class="button button-primary reveal-in" style="--t:3.3s" id="enterButton" type="button">
         Explore portfolio <span>↗</span>
       </button>
 
-      <p class="intro-note">Scroll less. Discover more.</p>
-
+      <p class="intro-note reveal-in" style="--t:3.6s">Scroll less. Discover more.</p>
     </div>
 
     <div class="intro-actions">
@@ -72,7 +64,6 @@
         Skip intro ↗
       </button>
     </div>
-
   </section>
 
 
@@ -96,6 +87,7 @@
         <a href="#about">About</a>
         <a href="#skills">Skills</a>
         <a href="#projects">Projects</a>
+        <a href="#games">Games</a>
         <a href="#education">Journey</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -109,6 +101,8 @@
 
     <!-- HERO SECTION -->
     <section class="hero section" id="home">
+
+      <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
 
       <div class="hero-copy reveal">
 
@@ -136,7 +130,6 @@
         </p>
 
         <div class="hero-actions">
-
           <a class="button button-primary" href="#projects">
             Explore my work <span>↗</span>
           </a>
@@ -144,24 +137,20 @@
           <a class="button button-ghost" href="#about">
             A little about me
           </a>
-
         </div>
 
         <div class="social-row">
-          <a href="https://www.instagram.com/aayushmarasini12/"
+          <a href="https://www.instagram.com/aayushmarasini25/"
              target="_blank" rel="noopener noreferrer">Instagram ↗</a>
 
           <a href="https://www.facebook.com/share/1FWkSS9Sqc/"
              target="_blank" rel="noopener noreferrer">Facebook ↗</a>
-
-          <a href="https://github.com/"
-             target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         </div>
 
       </div>
 
 
-      <!-- 3D PROFILE PHOTO -->
+      <!-- PROFILE PHOTO -->
       <div class="hero-art reveal" id="heroArt">
 
         <div class="orbit orbit-one"></div>
@@ -175,14 +164,11 @@
                class="profile-photo">
 
           <div class="photo-caption">
-
             <span class="caption-mark"></span>
-
             <div>
               <strong>AAYUSH MARASINI</strong>
               <small>STUDENT · CREATIVE LEARNER</small>
             </div>
-
           </div>
 
         </div>
@@ -208,27 +194,63 @@
     </section>
 
 
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>HTML</span><span>CSS</span><span>JAVASCRIPT</span><span>CREATIVITY</span><span>WEB DESIGN</span><span>CURIOSITY</span>
+        <span>HTML</span><span>CSS</span><span>JAVASCRIPT</span><span>CREATIVITY</span><span>WEB DESIGN</span><span>CURIOSITY</span>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats">
+      <div class="stat reveal"><b data-count="3">0</b><span>GAMES BUILT</span></div>
+      <div class="stat reveal"><b data-count="4">0</b><span>SKILLS GROWING</span></div>
+      <div class="stat reveal"><b data-count="3">0</b><span>PROJECTS</span></div>
+      <div class="stat reveal"><b>∞</b><span>IDEAS</span></div>
+    </div>
+
     <!-- ABOUT SECTION -->
     <section class="section about-section" id="about">
 
       <div class="section-heading reveal">
-
         <p class="eyebrow">01 / THE PERSON BEHIND THE SCREEN</p>
-
-        <h2>
-          A bit about <span class="gradient-text">me.</span>
-        </h2>
-
-        <p>
-          Learning, experimenting and creating one step at a time.
-        </p>
-
+        <h2>A bit about <span class="gradient-text">me.</span></h2>
+        <p>Learning, experimenting and creating one step at a time.</p>
       </div>
 
       <div class="about-layout">
 
         <div class="about-stamp reveal">
-          <span>AM</span>
+          <svg class="crazy-art" viewBox="0 0 240 240" role="img" aria-label="Astronaut floating in space">
+            <defs>
+              <radialGradient id="pl" cx="35%" cy="30%"><stop offset="0" stop-color="#d6e2ff"/><stop offset=".55" stop-color="#7aa2f7"/><stop offset="1" stop-color="#1c2a55"/></radialGradient>
+              <linearGradient id="vz" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fb1ff"/><stop offset="1" stop-color="#1b1f3a"/></linearGradient>
+            </defs>
+            <g class="stars" fill="#cfd8ea">
+              <circle cx="28" cy="38" r="1.8"/><circle cx="70" cy="22" r="1.2"/><circle cx="205" cy="40" r="1.8"/>
+              <circle cx="222" cy="95" r="1.2"/><circle cx="20" cy="130" r="1.4"/><circle cx="48" cy="200" r="1.8"/><circle cx="150" cy="18" r="1.3"/>
+            </g>
+            <g class="planet">
+              <circle cx="178" cy="182" r="40" fill="url(#pl)"/>
+              <ellipse cx="178" cy="182" rx="68" ry="12" fill="none" stroke="#9fb7f5" stroke-opacity=".65" stroke-width="3" transform="rotate(-20 178 182)"/>
+            </g>
+            <g class="astro">
+              <line x1="120" y1="58" x2="120" y2="42" stroke="#b9c2d6" stroke-width="3"/>
+              <circle cx="120" cy="40" r="5" fill="#f0a36b"/>
+              <rect x="82" y="138" width="14" height="40" rx="6" fill="#b9c2d6"/>
+              <rect x="94" y="132" width="52" height="56" rx="18" fill="#e6ebf6"/>
+              <rect x="106" y="146" width="28" height="16" rx="4" fill="#2a3342"/>
+              <circle cx="113" cy="154" r="3" fill="#3fb950"/><circle cx="123" cy="154" r="3" fill="#f0a36b"/>
+              <rect x="146" y="140" width="34" height="14" rx="7" fill="#e6ebf6" transform="rotate(-28 150 147)"/>
+              <rect x="62" y="146" width="34" height="14" rx="7" fill="#e6ebf6" transform="rotate(30 92 153)"/>
+              <rect x="101" y="184" width="16" height="26" rx="7" fill="#dfe5f2"/>
+              <rect x="123" y="184" width="16" height="26" rx="7" fill="#dfe5f2"/>
+              <circle cx="120" cy="96" r="40" fill="#f1f4fb"/>
+              <ellipse cx="120" cy="99" rx="29" ry="23" fill="url(#vz)"/>
+              <ellipse cx="110" cy="91" rx="9" ry="5" fill="#fff" opacity=".55" transform="rotate(-25 110 91)"/>
+            </g>
+          </svg>
           <small>EST. IN CURIOSITY</small>
           <i>✳</i>
         </div>
@@ -239,9 +261,7 @@
 
           <h3>
             I'm Aayush —<br>
-            <span class="muted-heading">
-              a student who loves to explore.
-            </span>
+            <span class="muted-heading">a student who loves to explore.</span>
           </h3>
 
           <p>
@@ -272,17 +292,9 @@
     <section class="section" id="skills">
 
       <div class="section-heading reveal">
-
         <p class="eyebrow">02 / TOOLS IN MY TOOLKIT</p>
-
-        <h2>
-          Things I'm <span class="gradient-text">learning.</span>
-        </h2>
-
-        <p>
-          Skills grow with practice. Here's what I'm exploring.
-        </p>
-
+        <h2>Things I'm <span class="gradient-text">learning.</span></h2>
+        <p>Skills grow with practice. Here's what I'm exploring.</p>
       </div>
 
       <div class="card-grid skills-grid">
@@ -292,9 +304,7 @@
           <div class="card-icon">⌘</div>
           <h3>HTML</h3>
           <p>Structuring clean, accessible web pages.</p>
-          <div class="skill-track">
-            <span style="width:78%"></span>
-          </div>
+          <div class="skill-track"><span style="width:78%"></span></div>
           <small>WEB STRUCTURE</small>
         </article>
 
@@ -303,9 +313,7 @@
           <div class="card-icon">◈</div>
           <h3>CSS</h3>
           <p>Creating layouts, visual styles and motion.</p>
-          <div class="skill-track">
-            <span style="width:68%"></span>
-          </div>
+          <div class="skill-track"><span style="width:68%"></span></div>
           <small>VISUAL DESIGN</small>
         </article>
 
@@ -314,9 +322,7 @@
           <div class="card-icon">✳</div>
           <h3>JavaScript</h3>
           <p>Making websites interactive and dynamic.</p>
-          <div class="skill-track">
-            <span style="width:48%"></span>
-          </div>
+          <div class="skill-track"><span style="width:48%"></span></div>
           <small>INTERACTIVITY</small>
         </article>
 
@@ -325,9 +331,7 @@
           <div class="card-icon">✦</div>
           <h3>Creativity</h3>
           <p>Exploring fresh ideas and solving problems.</p>
-          <div class="skill-track">
-            <span style="width:84%"></span>
-          </div>
+          <div class="skill-track"><span style="width:84%"></span></div>
           <small>IDEA TO EXPERIENCE</small>
         </article>
 
@@ -344,41 +348,26 @@
     <section class="section projects-section" id="projects">
 
       <div class="section-heading reveal">
-
         <p class="eyebrow">03 / SELECTED EXPERIMENTS</p>
-
-        <h2>
-          Made with <span class="gradient-text">curiosity.</span>
-        </h2>
-
-        <p>
-          A few projects and ideas from my learning journey.
-        </p>
-
+        <h2>Made with <span class="gradient-text">curiosity.</span></h2>
+        <p>A few projects and ideas from my learning journey.</p>
       </div>
 
       <div class="project-list">
 
         <article class="project-card reveal">
-
           <div class="project-meta">
             <span>PROJECT / 01</span>
             <span>PERSONAL WEBSITE</span>
           </div>
 
           <div class="project-main">
-
             <div>
-              <h3>
-                Personal<br>
-                Portfolio<span>.</span>
-              </h3>
-
+              <h3>Personal<br>Portfolio<span>.</span></h3>
               <p>
                 A digital home to introduce myself, share my
                 interests and showcase my work.
               </p>
-
               <div class="project-tags">
                 <span>HTML</span>
                 <span>CSS</span>
@@ -387,7 +376,6 @@
             </div>
 
             <div class="project-visual visual-one">
-
               <div class="mini-window">
                 <div class="mini-dots">● ● ●</div>
                 <div class="mini-title">A.M<span>.</span></div>
@@ -395,35 +383,25 @@
                 <div class="mini-line short"></div>
                 <div class="mini-block"></div>
               </div>
-
               <b>01</b>
             </div>
-
           </div>
-
         </article>
 
 
         <article class="project-card reveal">
-
           <div class="project-meta">
             <span>PROJECT / 02</span>
             <span>DESIGN EXPERIMENT</span>
           </div>
 
           <div class="project-main">
-
             <div>
-              <h3>
-                Creative Web<br>
-                Experiences<span>.</span>
-              </h3>
-
+              <h3>Creative Web<br>Experiences<span>.</span></h3>
               <p>
                 Exploring modern interfaces, visual effects,
                 responsive layouts and motion.
               </p>
-
               <div class="project-tags">
                 <span>DESIGN</span>
                 <span>ANIMATION</span>
@@ -436,32 +414,23 @@
               <div class="visual-cross">✳</div>
               <b>02</b>
             </div>
-
           </div>
-
         </article>
 
 
         <article class="project-card project-coming reveal">
-
           <div class="project-meta">
             <span>PROJECT / 03</span>
             <span>IN PROGRESS</span>
           </div>
 
           <div class="project-main">
-
             <div>
-              <h3>
-                Something<br>
-                new is coming<span>.</span>
-              </h3>
-
+              <h3>Something<br>new is coming<span>.</span></h3>
               <p>
                 More ideas will take shape as I learn,
                 build and experiment.
               </p>
-
               <div class="project-tags">
                 <span>COMING SOON</span>
               </div>
@@ -471,11 +440,87 @@
               <span>?</span>
               <b>03</b>
             </div>
-
           </div>
-
         </article>
 
+      </div>
+
+    </section>
+
+
+    <!-- GAMES SECTION -->
+    <section class="section games-section" id="games">
+
+      <div class="section-heading reveal">
+        <p class="eyebrow">04 / PLAY TIME</p>
+        <h2>Take a <span class="gradient-text">break.</span></h2>
+        <p>Three little games I built with JavaScript. Try to beat them!</p>
+      </div>
+
+      <div class="game-tabs reveal" role="tablist">
+        <button class="game-tab active" type="button" data-game="snake">Snake</button>
+        <button class="game-tab" type="button" data-game="ttt">Tic-Tac-Toe</button>
+        <button class="game-tab" type="button" data-game="memory">Memory</button>
+      </div>
+
+      <div class="glass-card game-box reveal">
+
+        <div class="game-panel active" id="game-snake">
+          <div class="game-head"><span>Score: <b id="snakeScore">0</b></span><span>Best: <b id="snakeBest">0</b></span></div>
+          <canvas id="snakeCanvas" width="320" height="320" aria-label="Snake game"></canvas>
+          <div class="dpad">
+            <button class="up" type="button" data-dir="up" aria-label="Up">▲</button>
+            <button class="left" type="button" data-dir="left" aria-label="Left">◀</button>
+            <button class="down" type="button" data-dir="down" aria-label="Down">▼</button>
+            <button class="right" type="button" data-dir="right" aria-label="Right">▶</button>
+          </div>
+          <p class="game-hint">Arrow keys / WASD or the buttons. Eat the dots!</p>
+          <button class="button button-primary" id="snakeStart" type="button">Start game</button>
+        </div>
+
+        <div class="game-panel" id="game-ttt">
+          <div class="ttt-modes" role="group" aria-label="Choose game mode">
+            <button class="mode-btn active" type="button" data-mode="cpu">vs Computer</button>
+            <button class="mode-btn" type="button" data-mode="human">vs Friend (2 players)</button>
+          </div>
+          <div class="game-head">
+            <span><i id="tttXLabel">You (X)</i>: <b id="tttXWins">0</b></span>
+            <span>Draws: <b id="tttDraws">0</b></span>
+            <span><i id="tttOLabel">Computer (O)</i>: <b id="tttOWins">0</b></span>
+          </div>
+          <p class="game-status" id="tttStatus">Your turn — you are X</p>
+          <div class="ttt-grid" id="tttGrid"></div>
+          <button class="button button-ghost" id="tttReset" type="button">New game</button>
+        </div>
+
+        <div class="game-panel" id="game-memory">
+          <div class="game-head"><span>Moves: <b id="memMoves">0</b></span><span>Pairs: <b id="memPairs">0</b>/6</span></div>
+          <div class="mem-grid" id="memGrid"></div>
+          <p class="game-status" id="memStatus"></p>
+          <button class="button button-ghost" id="memReset" type="button">Shuffle again</button>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- TERMINAL SECTION -->
+    <section class="section terminal-section" id="terminal">
+
+      <div class="section-heading reveal">
+        <p class="eyebrow">05 / DEVELOPER MODE</p>
+        <h2>Try my <span class="gradient-text">terminal.</span></h2>
+        <p>Type a command and press Enter. Start with <b>help</b>.</p>
+      </div>
+
+      <div class="terminal reveal" id="terminalBox">
+        <div class="term-bar"><i></i><i></i><i></i><span>aayush@portfolio: ~</span></div>
+        <div class="term-body" id="termBody" role="log" aria-live="polite"></div>
+        <form class="term-form" id="termForm">
+          <span>$</span>
+          <input id="termInput" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command" placeholder="type help and press Enter">
+        </form>
       </div>
 
     </section>
@@ -485,17 +530,9 @@
     <section class="section journey-section" id="education">
 
       <div class="section-heading reveal">
-
-        <p class="eyebrow">04 / THE JOURNEY SO FAR</p>
-
-        <h2>
-          Always a <span class="gradient-text">student.</span>
-        </h2>
-
-        <p>
-          Education is the foundation. Curiosity takes it further.
-        </p>
-
+        <p class="eyebrow">06 / THE JOURNEY SO FAR</p>
+        <h2>Always a <span class="gradient-text">student.</span></h2>
+        <p>Education is the foundation. Curiosity takes it further.</p>
       </div>
 
       <article class="glass-card education-card reveal">
@@ -512,9 +549,7 @@
             in my own time.
           </p>
 
-          <span class="project-tag">
-            LEARN · PRACTISE · IMPROVE
-          </span>
+          <span class="project-tag">LEARN · PRACTISE · IMPROVE</span>
         </div>
 
         <span class="education-year">ON GOING</span>
@@ -528,19 +563,9 @@
     <section class="section contact-section" id="contact">
 
       <div class="contact-top reveal">
-
-        <p class="eyebrow">05 / SAY HELLO</p>
-
-        <h2>
-          Have something<br>
-          in <span class="gradient-text">mind?</span>
-        </h2>
-
-        <p>
-          I'd be happy to hear from you.
-          Send a message or find me online.
-        </p>
-
+        <p class="eyebrow">07 / SAY HELLO</p>
+        <h2>Have something<br>in <span class="gradient-text">mind?</span></h2>
+        <p>I'd be happy to hear from you. Send a message or find me online.</p>
       </div>
 
       <div class="contact-layout">
@@ -548,29 +573,23 @@
         <div class="contact-links reveal">
 
           <a class="contact-link"
-             href="https://www.instagram.com/aayushmarasini12/"
+             href="https://www.instagram.com/aayushmarasini25/"
              target="_blank" rel="noopener noreferrer">
-
             <span>INSTAGRAM</span>
-            <strong>@aayushmarasini12 ↗</strong>
-
+            <strong>@aayushmarasini25 ↗</strong>
           </a>
 
           <a class="contact-link"
              href="https://www.facebook.com/share/1FWkSS9Sqc/"
              target="_blank" rel="noopener noreferrer">
-
             <span>FACEBOOK</span>
             <strong>Connect with me ↗</strong>
-
           </a>
 
           <a class="contact-link"
              href="mailto:aayushmarasini40@gmail.com">
-
             <span>EMAIL</span>
             <strong>aayushmarasini40@gmail.com ↗</strong>
-
           </a>
 
         </div>
@@ -579,9 +598,13 @@
         <!-- CONTACT FORM -->
         <form class="glass-card contact-form" id="contactForm">
 
-          <!-- Add your Web3Forms access key here -->
+          <!-- Web3Forms access key: messages go straight to your email -->
           <input type="hidden" name="access_key"
-                 value="YOUR_WEB3FORMS_ACCESS_KEY">
+                 value="40498e88-47b1-4823-832d-0ceda0ad174f">
+
+          <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+
+          <input type="hidden" name="from_name" value="Portfolio Website">
 
           <input type="hidden" name="subject"
                  value="New message from Aayush's portfolio">
@@ -614,21 +637,42 @@
     </section>
 
 
+    <!-- AAYUSH AI CHAT -->
+    <button class="ai-fab" id="aiFab" type="button" aria-label="Open Aayush AI chat" aria-expanded="false"><span>✦</span> Aayush AI</button>
+
+    <section class="ai-panel" id="aiPanel" aria-label="Aayush AI chat">
+      <header class="ai-head">
+        <div class="ai-avatar">AI</div>
+        <div><strong>Aayush AI</strong><small id="aiStatus">online</small></div>
+        <button class="ai-close" id="aiClose" type="button" aria-label="Close chat">×</button>
+      </header>
+      <div class="ai-log" id="aiLog" role="log" aria-live="polite"></div>
+      <div class="ai-chips" id="aiChips"></div>
+      <form class="ai-form" id="aiForm">
+        <input id="aiInput" type="text" maxlength="300" autocomplete="off" placeholder="Ask Aayush AI anything..." aria-label="Message Aayush AI">
+        <button type="submit" aria-label="Send message">↗</button>
+      </form>
+    </section>
+
+    <!-- THEME COLORS -->
+    <div class="theme-dock" aria-label="Choose accent color">
+      <button type="button" data-theme="blue" style="--c:#7aa2f7" title="Blue" aria-label="Blue theme"></button>
+      <button type="button" data-theme="green" style="--c:#4ade80" title="Green" aria-label="Green theme"></button>
+      <button type="button" data-theme="orange" style="--c:#fb923c" title="Orange" aria-label="Orange theme"></button>
+      <button type="button" data-theme="purple" style="--c:#c084fc" title="Purple" aria-label="Purple theme"></button>
+    </div>
+
     <!-- FOOTER -->
     <footer class="footer">
 
-      <a href="#home" class="brand">
-        A<span>.</span>M
-      </a>
+      <a href="#home" class="brand">A<span>.</span>M</a>
 
       <p>
         Designed & built with curiosity by
         <strong>Aayush Marasini</strong>.
       </p>
 
-      <a href="#home" class="back-top">
-        BACK TO TOP ↑
-      </a>
+      <a href="#home" class="back-top">BACK TO TOP ↑</a>
 
       <small>
         © <span id="year"></span> Aayush Marasini.
