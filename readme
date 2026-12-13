@@ -1,0 +1,57 @@
+# Aayush Marasini — Portfolio
+
+A static website (HTML + CSS + JavaScript) with one small server file for the visitor counter.
+
+## Folder (everything in ONE folder)
+
+```
+index.html        style.css        script.js
+404.html          favicon.svg      robots.txt      vercel.json
+bg-loop.mp4       bg-poster.jpg    social-preview.png
+myphoto.jpg       <- your photo (you add this)
+entrance.mp4      <- your intro video (you add this)
+api/counter.js    <- the visitor counter (keep the "api" folder)
+```
+Do NOT upload `worker.js` (only needed if you later switch on the full AI chat).
+
+## Deploy on Vercel (free)
+
+1. Put the folder on GitHub (github.com -> New repository -> "uploading an existing file" -> drag everything in).
+2. vercel.com -> Add New -> Project -> import that repository -> **Deploy**. No settings needed.
+3. Open your new link and test: intro, menu, games, contact form, chat.
+
+## After the first deploy (2 minutes)
+
+- In `index.html`, search for `social-preview.png` (2 places) and change it to your full link,
+  e.g. `https://your-site.vercel.app/social-preview.png`, so WhatsApp/Facebook show the preview picture.
+- Click your Facebook link once to check it opens your profile.
+- Send yourself a message with the contact form and check your inbox (and spam).
+- Share this link with your principal: `https://your-site.vercel.app/?mode=present`
+  (hides games, terminal and chat, and turns off the heavy effects).
+
+## Turn on the REAL visitor counter + PIN dashboard
+
+Until you do this, the dashboard works in "local mode" (it only counts visits from your own browser).
+
+1. Vercel -> your project -> **Storage** -> Create Database -> **Upstash (Redis)** -> free plan -> connect it to the project.
+   (Vercel adds the database keys for you.)
+2. Project -> **Settings -> Environment Variables** -> add `DASH_PIN` = your private PIN
+   (digits only, 6 or more is best). Never write the PIN in any file.
+3. **Deployments -> Redeploy** the latest one.
+4. Click the lock button (top right) -> enter your PIN. The dashboard now says **LIVE**.
+
+Notes: five wrong PIN tries lock that person out for 15 minutes. Only a random visitor ID is stored
+(no names, emails or IP addresses). Your own visits are not counted after you log in on a device.
+
+## Files you can change safely
+
+- Texts: `index.html`
+- Colors: the `:root` block at the top of `style.css`
+- Add a real project: copy a project card and add `data-built`, `data-problem`, `data-learned`,
+  `data-live`, `data-code` (see the comment inside `index.html`).
+
+## If it ever feels slow
+
+The site watches its own speed. If a device runs under about 40 frames per second, it switches the heavy
+effects off by itself ("Smooth mode") and tells the visitor. You can also press **Presentation** (bottom-left)
+or share the link with `?mode=present` to get the light version on purpose.

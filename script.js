@@ -9,9 +9,10 @@
 
   // low-power / data-saver devices get a lighter version of the site
   const netInfo = navigator.connection;
+  const savedLite = (() => { try { return sessionStorage.getItem("autolite") === "1"; } catch { return false; } })();
   const lowPower = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) ||
                    (navigator.deviceMemory && navigator.deviceMemory <= 4) ||
-                   Boolean(netInfo && netInfo.saveData);
+                   Boolean(netInfo && netInfo.saveData) || savedLite;
   if (lowPower) document.documentElement.classList.add("lite");
 
 
@@ -171,7 +172,7 @@
     const scrollable = document.documentElement.scrollHeight - window.innerHeight;
 
     if (progressBar) {
-      progressBar.style.width = `${scrollable > 0 ? (y / scrollable) * 100 : 0}%`;
+      progressBar.style.transform = `scaleX(${scrollable > 0 ? y / scrollable : 0})`;
     }
 
     scrollTicking = false;
@@ -396,106 +397,6 @@
 
     io.observe(el);
   });
-
-
-  /* ---------- HERO CONSTELLATION (pauses when off-screen) ---------- */
-  const heroCanvas = $("#heroCanvas");
-  const heroSection = $("#home");
-
-  if (heroCanvas && heroSection && !reduceMotion && !lowPower && window.innerWidth > 700) {
-    const g = heroCanvas.getContext("2d");
-    let W = 0, H = 0, dots = [], running = false;
-    const mouse = { x: -999, y: -999 };
-
-    function resizeHero() {
-      const rect = heroCanvas.getBoundingClientRect();
-      W = heroCanvas.width = Math.floor(rect.width);
-      H = heroCanvas.height = Math.floor(rect.height);
-
-      const count = Math.min(60, Math.floor((W * H) / 16000));
-      dots = Array.from({ length: count }, () => ({
-        x: Math.random() * W, y: Math.random() * H,
-        vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35
-      }));
-    }
-
-    function drawHero() {
-      if (!running) return;
-
-      g.clearRect(0, 0, W, H);
-      g.fillStyle = accent;
-      g.strokeStyle = accent;
-
-      dots.forEach((p, i) => {
-        p.x += p.vx; p.y += p.vy;
-        if (p.x < 0 || p.x > W) p.vx *= -1;
-        if (p.y < 0 || p.y > H) p.vy *= -1;
-
-        g.globalAlpha = 0.8;
-        g.beginPath();
-        g.arc(p.x, p.y, 1.6, 0, Math.PI * 2);
-        g.fill();
-
-        for (let k = i + 1; k < dots.length; k++) {
-          const q = dots[k];
-          const d = Math.hypot(p.x - q.x, p.y - q.y);
-          if (d < 120) {
-            g.globalAlpha = (1 - d / 120) * 0.35;
-            g.beginPath();
-            g.moveTo(p.x, p.y);
-            g.lineTo(q.x, q.y);
-            g.stroke();
-          }
-        }
-
-        const md = Math.hypot(p.x - mouse.x, p.y - mouse.y);
-        if (md < 150) {
-          g.globalAlpha = (1 - md / 150) * 0.6;
-          g.beginPath();
-          g.moveTo(p.x, p.y);
-          g.lineTo(mouse.x, mouse.y);
-          g.stroke();
-        }
-      });
-
-      requestAnimationFrame(drawHero);
-    }
-
-    function setRunning(on) {
-      if (on && !running && !document.hidden) {
-        running = true;
-        requestAnimationFrame(drawHero);
-      } else if (!on) {
-        running = false;
-      }
-    }
-
-    heroSection.addEventListener("mousemove", event => {
-      const rect = heroCanvas.getBoundingClientRect();
-      mouse.x = event.clientX - rect.left;
-      mouse.y = event.clientY - rect.top;
-    }, { passive: true });
-
-    heroSection.addEventListener("mouseleave", () => { mouse.x = mouse.y = -999; });
-
-    let resizeTimer;
-    window.addEventListener("resize", () => {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(resizeHero, 200);
-    });
-
-    document.addEventListener("visibilitychange", () => setRunning(!document.hidden));
-
-    new IntersectionObserver(([entry]) => setRunning(entry.isIntersecting)).observe(heroSection);
-
-    // wait for the site to appear (intro hides it) before measuring
-    const waitForSite = setInterval(() => {
-      if (heroCanvas.getBoundingClientRect().width > 0) {
-        clearInterval(waitForSite);
-        resizeHero();
-      }
-    }, 300);
-  }
 
 
   /* ---------- TERMINAL ---------- */
@@ -1309,155 +1210,149 @@
   });
 
 
-  /* ---------- CURSOR EFFECTS, PARALLAX & SECTION FOCUS ---------- */
+  /* ---------- CURSOR EFFECTS, PARALLAX & SECTION FOCUS (one shared frame loop) ---------- */
   const rootEl = document.documentElement;
   const heroEl = $("#home");
-  const ambientEl = $(".ambient");
   const fxOn = () => !rootEl.classList.contains("lite");
 
-  if (finePointer && !reduceMotion && !lowPower && window.innerWidth > 760) {
-    const light = document.createElement("div");
-    const ring = document.createElement("div");
-    const trail = document.createElement("canvas");
-    light.className = "fx-light";
-    ring.className = "fx-ring";
-    trail.className = "fx-canvas";
-    trail.setAttribute("aria-hidden", "true");
-    document.body.append(light, ring, trail);
+  if (finePointer && !reduceMotion && !lowPower) {
+    const visuals = window.innerWidth > 760;
+    const P = { x: -999, y: -999, target: null, last: 0 };
+    let rx = -300, ry = -300, running = false, focused = null, heroActive = false;
+    let ring = null, light = null;
+    const dots = [];
 
-    const tctx = trail.getContext("2d");
-    let tw = 0, th = 0;
-    const sizeTrail = () => { tw = trail.width = window.innerWidth; th = trail.height = window.innerHeight; };
-    sizeTrail();
-    window.addEventListener("resize", sizeTrail);
+    if (visuals) {
+      light = document.createElement("div");
+      ring = document.createElement("div");
+      light.className = "fx-light";
+      ring.className = "fx-ring";
+      document.body.append(light, ring);
 
-    let mx = -100, my = -100, rx = -100, ry = -100, lastX = 0, lastY = 0, running = false;
-    const sparks = [];
-
-    function frame() {
-      rx += (mx - rx) * 0.2;
-      ry += (my - ry) * 0.2;
-      ring.style.transform = `translate3d(${rx}px, ${ry}px, 0) translate(-50%, -50%)`;
-
-      tctx.clearRect(0, 0, tw, th);
-      tctx.fillStyle = accent;
-      for (let i = sparks.length - 1; i >= 0; i--) {
-        const p = sparks[i];
-        p.x += p.vx; p.y += p.vy; p.life -= 0.035;
-        if (p.life <= 0) { sparks.splice(i, 1); continue; }
-        tctx.globalAlpha = p.life * 0.8;
-        tctx.beginPath();
-        tctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
-        tctx.fill();
+      for (let i = 0; i < 6; i++) {
+        const el = document.createElement("div");
+        const s = 7 - i;
+        el.className = "fx-dot";
+        el.style.width = el.style.height = `${s}px`;
+        el.style.marginLeft = el.style.marginTop = `${-s / 2}px`;
+        el.style.opacity = String(0.7 - i * 0.1);
+        document.body.appendChild(el);
+        dots.push({ el, x: -300, y: -300 });
       }
-      tctx.globalAlpha = 1;
-
-      const settled = Math.abs(mx - rx) < 0.1 && Math.abs(my - ry) < 0.1 && !sparks.length;
-      if (settled) running = false;
-      else requestAnimationFrame(frame);
     }
 
-    const wake = () => { if (!running && fxOn()) { running = true; requestAnimationFrame(frame); } };
+    function frame(now) {
+      const live = fxOn();
 
-    document.addEventListener("mousemove", event => {
-      mx = event.clientX;
-      my = event.clientY;
-      light.style.transform = `translate3d(${mx}px, ${my}px, 0) translate(-50%, -50%)`;
-      if (!fxOn()) return;
+      // read first, write after: no layout thrashing
+      const section = live ? (P.target?.closest?.("main > section.section") || null) : null;
+      const heroRect = live && heroEl ? heroEl.getBoundingClientRect() : null;
 
-      if (Math.hypot(mx - lastX, my - lastY) > 14) {
-        lastX = mx; lastY = my;
-        sparks.push({ x: mx, y: my, vx: (Math.random() - 0.5) * 0.8, vy: (Math.random() - 0.5) * 0.8 + 0.3, life: 1, size: Math.random() * 2.2 + 1.2 });
-        if (sparks.length > 40) sparks.shift();
+      if (visuals && live) {
+        rx += (P.x - rx) * 0.2;
+        ry += (P.y - ry) * 0.2;
+        ring.style.transform = `translate3d(${rx}px, ${ry}px, 0) translate(-50%, -50%)`;
+        light.style.transform = `translate3d(${P.x}px, ${P.y}px, 0) translate(-50%, -50%)`;
+
+        let tx = P.x, ty = P.y;
+        for (const d of dots) {
+          d.x += (tx - d.x) * 0.4;
+          d.y += (ty - d.y) * 0.4;
+          d.el.style.transform = `translate3d(${d.x}px, ${d.y}px, 0)`;
+          tx = d.x; ty = d.y;
+        }
       }
+
+      if (section !== focused) {
+        focused?.classList.remove("in-focus");
+        section?.classList.add("in-focus");
+        focused = section;
+      }
+
+      if (heroEl) {
+        const inside = heroRect && P.x >= heroRect.left && P.x <= heroRect.right && P.y >= heroRect.top && P.y <= heroRect.bottom;
+        if (inside) {
+          heroEl.style.setProperty("--px", ((P.x - heroRect.left) / heroRect.width - 0.5).toFixed(3));
+          heroEl.style.setProperty("--py", ((P.y - heroRect.top) / heroRect.height - 0.5).toFixed(3));
+          heroActive = true;
+        } else if (heroActive) {
+          heroEl.style.setProperty("--px", 0);
+          heroEl.style.setProperty("--py", 0);
+          heroActive = false;
+        }
+      }
+
+      if (now - P.last < 700) requestAnimationFrame(frame);
+      else running = false;
+    }
+
+    const wake = () => { if (!running) { running = true; requestAnimationFrame(frame); } };
+
+    document.addEventListener("pointermove", event => {
+      P.x = event.clientX;
+      P.y = event.clientY;
+      P.target = event.target;
+      P.last = performance.now();
       wake();
     }, { passive: true });
 
-    document.addEventListener("mouseover", event => {
-      ring.classList.toggle("hot", Boolean(event.target.closest?.("a, button, summary, input, textarea, .ttt-cell, .mem-card, .project-card")));
-    });
-    document.addEventListener("mousedown", () => ring.classList.add("down"));
-    document.addEventListener("mouseup", () => ring.classList.remove("down"));
-    document.addEventListener("click", event => {
-      if (!fxOn()) return;
-      for (let k = 0; k < 10; k++) {
-        const angle = (k / 10) * Math.PI * 2;
-        sparks.push({ x: event.clientX, y: event.clientY, vx: Math.cos(angle) * 2.4, vy: Math.sin(angle) * 2.4, life: 1, size: 2.6 });
-      }
+    if (visuals) {
+      document.addEventListener("mouseover", event => {
+        ring.classList.toggle("hot", Boolean(event.target.closest?.("a, button, summary, input, textarea, .ttt-cell, .mem-card, .project-card")));
+      });
+      document.addEventListener("mousedown", () => ring.classList.add("down"));
+      document.addEventListener("mouseup", () => ring.classList.remove("down"));
+
+      document.addEventListener("click", event => {
+        if (!fxOn()) return;
+        const ping = document.createElement("span");
+        ping.className = "fx-ping";
+        ping.style.left = `${event.clientX}px`;
+        ping.style.top = `${event.clientY}px`;
+        document.body.appendChild(ping);
+        setTimeout(() => ping.remove(), 650);
+        window.dispatchEvent(new CustomEvent("fxburst", { detail: { x: event.clientX, y: event.clientY } }));
+      });
+
+      // magnetic buttons
+      $$(".button, .nav-cta").forEach(btn => {
+        btn.addEventListener("mousemove", event => {
+          const r = btn.getBoundingClientRect();
+          btn.style.translate = `${(event.clientX - r.left - r.width / 2) * 0.15}px ${(event.clientY - r.top - r.height / 2) * 0.25}px`;
+        });
+        btn.addEventListener("mouseleave", () => { btn.style.translate = ""; });
+      });
+    }
+
+    rootEl.addEventListener("mouseleave", () => {
+      ring?.classList.add("gone");
+      P.x = P.y = -999;
+      P.target = null;
+      P.last = performance.now();
       wake();
     });
-    rootEl.addEventListener("mouseleave", () => ring.classList.add("gone"));
-    rootEl.addEventListener("mouseenter", () => ring.classList.remove("gone"));
-
-    // magnetic buttons
-    $$(".button, .nav-cta").forEach(btn => {
-      btn.addEventListener("mousemove", event => {
-        const r = btn.getBoundingClientRect();
-        btn.style.translate = `${(event.clientX - r.left - r.width / 2) * 0.15}px ${(event.clientY - r.top - r.height / 2) * 0.25}px`;
-      });
-      btn.addEventListener("mouseleave", () => { btn.style.translate = ""; });
-    });
+    rootEl.addEventListener("mouseenter", () => ring?.classList.remove("gone"));
   }
 
-  // parallax: layers drift at different speeds on scroll and follow the mouse in the hero
+  // hero drifts a little as you scroll (CSS variable -> GPU translate)
   if (heroEl && !reduceMotion && !lowPower) {
-    let scrollFrame = 0, mouseFrame = 0, mouseEvent = null;
+    let scrollFrame = 0;
 
     window.addEventListener("scroll", () => {
       if (scrollFrame) return;
       scrollFrame = requestAnimationFrame(() => {
         scrollFrame = 0;
         const y = window.scrollY;
-        ambientEl?.style.setProperty("--sy", y);
-        if (y < window.innerHeight * 2) heroEl.style.setProperty("--sy", y);
+        if (y < window.innerHeight * 1.5) heroEl.style.setProperty("--sy", y);
       });
     }, { passive: true });
-
-    if (finePointer) {
-      heroEl.addEventListener("mousemove", event => {
-        mouseEvent = event;
-        if (mouseFrame) return;
-        mouseFrame = requestAnimationFrame(() => {
-          mouseFrame = 0;
-          const r = heroEl.getBoundingClientRect();
-          heroEl.style.setProperty("--px", ((mouseEvent.clientX - r.left) / r.width - 0.5).toFixed(3));
-          heroEl.style.setProperty("--py", ((mouseEvent.clientY - r.top) / r.height - 0.5).toFixed(3));
-        });
-      }, { passive: true });
-
-      heroEl.addEventListener("mouseleave", () => {
-        heroEl.style.setProperty("--px", 0);
-        heroEl.style.setProperty("--py", 0);
-      });
-    }
   }
 
-  // the section under the cursor comes forward and glows
-  if (finePointer && !reduceMotion && !lowPower) {
-    let focused = null, focusFrame = 0, lastEvent = null;
-
-    document.addEventListener("mousemove", event => {
-      lastEvent = event;
-      if (focusFrame) return;
-
-      focusFrame = requestAnimationFrame(() => {
-        focusFrame = 0;
-        const section = lastEvent.target.closest?.("main > section.section") || null;
-
-        if (section !== focused) {
-          focused?.classList.remove("in-focus");
-          section?.classList.add("in-focus");
-          focused = section;
-        }
-        if (section) {
-          const r = section.getBoundingClientRect();
-          section.style.setProperty("--gx", `${lastEvent.clientX - r.left}px`);
-          section.style.setProperty("--gy", `${lastEvent.clientY - r.top}px`);
-        }
-      });
-    }, { passive: true });
-
-    rootEl.addEventListener("mouseleave", () => { focused?.classList.remove("in-focus"); focused = null; });
+  // marquees only animate while you can see them
+  if ("IntersectionObserver" in window) {
+    $$(".marquee, .mega").forEach(el => {
+      new IntersectionObserver(([entry]) => el.classList.toggle("is-off", !entry.isIntersecting), { rootMargin: "120px" }).observe(el);
+    });
   }
 
 
@@ -1747,7 +1642,7 @@
         "Drop: gravity is on! Push them around and watch them bounce.",
         "Background play is off."
       ];
-      const COUNT = window.innerWidth < 760 ? 60 : 130;
+      const COUNT = window.innerWidth < 760 ? 45 : 90;
       const parts = [];
       let sprites = [];
       let modeIndex = 0, W = 0, H = 0, running = false, started = false, last = 0;
@@ -1901,6 +1796,7 @@
       };
       document.addEventListener("pointerup", release);
       document.addEventListener("pointercancel", release);
+      window.addEventListener("fxburst", event => { if (running) shock(event.detail.x, event.detail.y, 4, 240, 8); });
       rootEl.addEventListener("mouseleave", () => { mx = my = -9999; pressed = false; });
 
       playBtn.addEventListener("click", () => {
@@ -1946,6 +1842,54 @@
 
     $$(".section-heading .eyebrow, .contact-top .eyebrow").filter(el => !el.children.length).forEach(el => decodeObserver.observe(el));
   }
+
+
+  /* ---------- SMOOTHNESS WATCHDOG ---------- */
+  // If a device can't keep up (under ~40 frames per second), the heavy effects switch off by themselves.
+  (function watchSmoothness() {
+    const LIMIT = 40;
+    let frames = 0, windowStart = 0, windows = 0, slow = 0, active = false;
+
+    function degrade() {
+      active = false;
+      rootEl.classList.add("lite");
+      try { sessionStorage.setItem("autolite", "1"); } catch {}
+      window.dispatchEvent(new Event("sitemode"));
+      showToast("Smooth mode on ⚡ heavy effects switched off to keep things fast");
+    }
+
+    function sample(now) {
+      if (!active) return;
+      if (document.hidden) { frames = 0; windowStart = 0; requestAnimationFrame(sample); return; }
+
+      if (!windowStart) windowStart = now;
+      frames++;
+
+      if (now - windowStart >= 2000) {
+        const fps = frames / ((now - windowStart) / 1000);
+        slow = fps < LIMIT ? slow + 1 : 0;
+        frames = 0; windowStart = 0; windows++;
+        if (slow >= 2) { degrade(); return; }
+        if (windows >= 6) { active = false; return; }
+      }
+      requestAnimationFrame(sample);
+    }
+
+    const start = () => {
+      if (active || rootEl.classList.contains("lite")) return;
+      active = true; frames = 0; windowStart = 0; windows = 0; slow = 0;
+      requestAnimationFrame(sample);
+    };
+
+    window.addEventListener("portfolio:entered", () => setTimeout(start, 1500));
+
+    let scrolled = false;
+    window.addEventListener("scroll", () => {
+      if (scrolled) return;
+      scrolled = true;
+      setTimeout(start, 300);
+    }, { passive: true });
+  })();
 
 
   /* ---------- PRESENTATION MODE ---------- */

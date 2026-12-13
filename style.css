@@ -756,3 +756,63 @@ html { scrollbar-width: thin; scrollbar-color: #2e3748 var(--bg); }
 .lite .bg-play { display: none; }
 @media (max-width: 520px) { .theme-dock { flex-wrap: wrap; max-width: calc(100vw - 140px); border-radius: 18px; } }
 @media print { .bg-play { display: none !important; } }
+
+
+/* ===================== SMOOTHNESS OVERHAUL =====================
+   Rule of thumb used here: animate only transform + opacity (the GPU does it), never repaint big
+   areas every frame, and keep the number of full-screen layers small. */
+
+/* 1. background: ONE video layer (darkness is baked in) instead of video + veil + aurora + dots + grain */
+.bg-veil, .ambient::before, .ambient::after, body::after { display: none; }
+.ambient { background: #0b0e14; }
+.bg-video { opacity: 1; }
+
+/* 2. scroll progress bar: scaleX instead of width (no layout work) */
+.scroll-progress { width: 100%; transform: scaleX(0); transform-origin: left; will-change: transform; }
+
+/* 3. nothing repaints text every frame any more */
+.hero .gradient-text { animation: none; }
+
+/* 4. photo ring: static ring + a softly pulsing glow (opacity only) */
+.photo-frame::before { animation: none; background: conic-gradient(from 25deg, transparent 0 50%, var(--accent) 78%, transparent 96%); }
+.photo-frame::after { content: ""; position: absolute; inset: -28px; z-index: -1; border-radius: 40px; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(122,162,247,.26), transparent); animation: glowPulse 4.5s ease-in-out infinite; }
+@keyframes glowPulse { 50% { opacity: .5; } }
+@supports (color: color-mix(in srgb, red, blue)) {
+  .photo-frame::after { background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 28%, transparent), transparent); }
+}
+.lite .photo-frame::after { animation: none; }
+
+/* 5. hero parallax layers get their own GPU layer, so moving them never repaints */
+.hero-art, .hero-copy, .hero .photo-frame, .hero .chip-top, .hero .chip-bottom { will-change: transform, translate; }
+
+/* 6. sections: cheap "come forward" - only a panel fades + scales, the content itself never rescales */
+main > .section.in-focus { transform: none; }
+main > .section::after { inset: 12px 0; transform: scale(.985); box-shadow: none;
+  transition: opacity .45s ease, transform .6s cubic-bezier(.2,.7,.2,1);
+  background: radial-gradient(ellipse at 50% 0%, rgba(122,162,247,.10), transparent 65%), linear-gradient(145deg, rgba(255,255,255,.04), rgba(255,255,255,.012)); }
+@supports (color: color-mix(in srgb, red, blue)) {
+  main > .section::after { background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 65%), linear-gradient(145deg, rgba(255,255,255,.04), rgba(255,255,255,.012)); }
+}
+main > .section.in-focus::after { transform: scale(1); }
+
+/* 7. card spotlight: a small glow that MOVES (GPU) instead of a gradient that repaints */
+.glass-card, .project-card { overflow: hidden; }
+.glass-card::after, .project-card::after { inset: auto; left: 0; top: 0; width: 340px; height: 340px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(122,162,247,.16), transparent);
+  transform: translate3d(calc(var(--mx, -400px) - 170px), calc(var(--my, -400px) - 170px), 0); }
+@supports (color: color-mix(in srgb, red, blue)) {
+  .glass-card::after, .project-card::after { background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 17%, transparent), transparent); }
+}
+.glass-card:hover::after, .project-card:hover::after { will-change: transform; }
+
+/* 8. marquees pause when you can't see them */
+.marquee.is-off .marquee-track, .mega.is-off .mega-track { animation-play-state: paused; }
+
+/* 9. cursor trail: a few small elements instead of a full-screen canvas */
+.fx-canvas, .hero-canvas { display: none; }
+.fx-dot { position: fixed; left: 0; top: 0; border-radius: 50%; background: var(--accent); pointer-events: none; z-index: 1395; will-change: transform; transform: translate3d(-100px, -100px, 0); }
+.fx-ping { position: fixed; z-index: 1396; width: 14px; height: 14px; margin: -7px 0 0 -7px; border: 1.5px solid var(--accent); border-radius: 50%; pointer-events: none; animation: ping .6s ease-out forwards; }
+@keyframes ping { to { transform: scale(5); opacity: 0; } }
+.lite .fx-dot, .lite .fx-ping { display: none; }
+@media (pointer: coarse), (max-width: 760px) { .fx-dot, .fx-ping { display: none; } }
