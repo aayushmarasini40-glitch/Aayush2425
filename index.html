@@ -5,6 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0b0e14">
   <meta name="description" content="Aayush Marasini — student, creative web designer and future developer.">
+  <meta name="author" content="Aayush Marasini">
+  <meta name="robots" content="index, follow">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Aayush Marasini — Digital Portfolio">
+  <meta property="og:description" content="Student, creative web designer and future developer. Explore my projects, play games and chat with Aayush AI.">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- After hosting, change image paths below to full links, e.g. https://your-site.com/social-preview.png -->
+  <meta property="og:image" content="social-preview.png">
+  <meta name="twitter:image" content="social-preview.png">
+  <meta name="twitter:title" content="Aayush Marasini — Digital Portfolio">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Aayush Marasini","jobTitle":"Student and web designer","sameAs":["https://www.instagram.com/aayushmarasini25/"]}</script>
+  <noscript><style>.intro{display:none!important}.site.hidden{display:block!important}.reveal{opacity:1!important;transform:none!important}.skill-track span{transform:none!important}</style></noscript>
 
   <title>Aayush Marasini — Digital Portfolio</title>
 
@@ -21,6 +35,12 @@
   <div class="scroll-progress" aria-hidden="true"></div>
 
   <div class="ambient" aria-hidden="true">
+    <video class="bg-video" id="bgVideo" muted loop playsinline preload="none" poster="bg-poster.jpg" data-src="bg-loop.mp4" tabindex="-1"></video>
+    <div class="bg-veil"></div>
+    <canvas class="bg-play" id="bgPlay"></canvas>
+    <span class="shoot" style="--y:12%;--d:1s"></span>
+    <span class="shoot" style="--y:38%;--d:5s"></span>
+    <span class="shoot" style="--y:64%;--d:9s"></span>
   </div>
 
 
@@ -28,7 +48,7 @@
   <section class="intro" id="intro" aria-label="Portfolio introduction">
 
     <video id="entranceVideo" class="intro-video"
-      autoplay muted loop playsinline preload="metadata">
+      autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1">
       <source src="entrance.mp4" type="video/mp4">
     </video>
 
@@ -44,15 +64,15 @@
       </div>
       <div class="boot-bar" aria-hidden="true"><span></span></div>
 
-      <p class="intro-kicker reveal-in" style="--t:2.5s">A DIGITAL SPACE BY</p>
-      <h1 class="glitch reveal-in" style="--t:2.7s" data-text="AAYUSH MARASINI">AAYUSH <span>MARASINI</span></h1>
-      <p class="intro-subtitle reveal-in" style="--t:3s">Curiosity into creativity. Ideas into experiences.</p>
+      <p class="intro-kicker reveal-in" style="--t:1.7s">A DIGITAL SPACE BY</p>
+      <h1 class="glitch reveal-in" style="--t:1.85s" data-text="AAYUSH MARASINI">AAYUSH <span>MARASINI</span></h1>
+      <p class="intro-subtitle reveal-in" style="--t:2s">Curiosity into creativity. Ideas into experiences.</p>
 
-      <button class="button button-primary reveal-in" style="--t:3.3s" id="enterButton" type="button">
+      <button class="button button-primary reveal-in" style="--t:2.2s" id="enterButton" type="button">
         Explore portfolio <span>↗</span>
       </button>
 
-      <p class="intro-note reveal-in" style="--t:3.6s">Scroll less. Discover more.</p>
+      <p class="intro-note reveal-in" style="--t:2.4s">Scroll less. Discover more.</p>
     </div>
 
     <div class="intro-actions">
@@ -69,6 +89,8 @@
 
   <!-- MAIN WEBSITE -->
   <main id="mainSite" class="site hidden">
+
+    <a class="skip-link" href="#about">Skip to content</a>
 
     <!-- NAVIGATION -->
     <header class="navbar">
@@ -96,11 +118,13 @@
         Let's talk <span>↗</span>
       </a>
 
+      <button class="owner-btn" id="ownerBtn" type="button" aria-label="Owner dashboard (PIN)" title="Owner dashboard (PIN)"><span aria-hidden="true">🔒</span><b>Owner</b></button>
+
     </header>
 
 
     <!-- HERO SECTION -->
-    <section class="hero section" id="home">
+    <section class="hero section" id="home" tabindex="-1">
 
       <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
 
@@ -111,7 +135,7 @@
           OPEN TO LEARNING & CREATING
         </p>
 
-        <p class="hero-overline">HELLO, I'M AAYUSH</p>
+        <p class="hero-overline" id="heroGreeting">HELLO, I'M AAYUSH</p>
 
         <h1>
           Building my<br>
@@ -147,6 +171,12 @@
              target="_blank" rel="noopener noreferrer">Facebook ↗</a>
         </div>
 
+        <ul class="now-pills" aria-label="What I'm up to right now">
+          <li>⚡ Building: this site</li>
+          <li>📚 Learning: JavaScript</li>
+          <li>🎧 Mood: curious</li>
+        </ul>
+
       </div>
 
 
@@ -161,7 +191,7 @@
 
           <img src="myphoto.jpg"
                alt="Portrait of Aayush Marasini"
-               class="profile-photo">
+               class="profile-photo" width="430" height="510" decoding="async" fetchpriority="high">
 
           <div class="photo-caption">
             <span class="caption-mark"></span>
@@ -211,11 +241,11 @@
     </div>
 
     <!-- ABOUT SECTION -->
-    <section class="section about-section" id="about">
+    <section class="section about-section" id="about" aria-labelledby="about-title">
 
       <div class="section-heading reveal">
         <p class="eyebrow">01 / THE PERSON BEHIND THE SCREEN</p>
-        <h2>A bit about <span class="gradient-text">me.</span></h2>
+        <h2 id="about-title">A bit about <span class="gradient-text">me.</span></h2>
         <p>Learning, experimenting and creating one step at a time.</p>
       </div>
 
@@ -277,6 +307,21 @@
             and keep pushing myself to learn more.
           </p>
 
+          <dl class="glance">
+            <div><dt>SCHOOL</dt><dd>Oxford School</dd></div>
+            <div><dt>FOCUS</dt><dd>Web development &amp; design</dd></div>
+            <div><dt>LEARNING</dt><dd>HTML, CSS, JavaScript</dd></div>
+            <div><dt>BUILT WITH</dt><dd>HTML, CSS &amp; JavaScript — no frameworks</dd></div>
+          </dl>
+
+          <div class="reactions" role="group" aria-label="Send a reaction">
+            <span>Like what you see?</span>
+            <button class="react-btn" type="button" data-emoji="🔥" aria-label="Fire reaction">🔥</button>
+            <button class="react-btn" type="button" data-emoji="✨" aria-label="Sparkles reaction">✨</button>
+            <button class="react-btn" type="button" data-emoji="💯" aria-label="Hundred reaction">💯</button>
+            <button class="react-btn" type="button" data-emoji="👏" aria-label="Clap reaction">👏</button>
+          </div>
+
           <a class="text-link" href="#contact">
             Have an idea? Let's connect <span>↗</span>
           </a>
@@ -289,11 +334,11 @@
 
 
     <!-- SKILLS SECTION -->
-    <section class="section" id="skills">
+    <section class="section" id="skills" aria-labelledby="skills-title">
 
       <div class="section-heading reveal">
         <p class="eyebrow">02 / TOOLS IN MY TOOLKIT</p>
-        <h2>Things I'm <span class="gradient-text">learning.</span></h2>
+        <h2 id="skills-title">Things I'm <span class="gradient-text">learning.</span></h2>
         <p>Skills grow with practice. Here's what I'm exploring.</p>
       </div>
 
@@ -345,17 +390,17 @@
 
 
     <!-- PROJECTS SECTION -->
-    <section class="section projects-section" id="projects">
+    <section class="section projects-section" id="projects" aria-labelledby="projects-title">
 
       <div class="section-heading reveal">
         <p class="eyebrow">03 / SELECTED EXPERIMENTS</p>
-        <h2>Made with <span class="gradient-text">curiosity.</span></h2>
+        <h2 id="projects-title">Made with <span class="gradient-text">curiosity.</span></h2>
         <p>A few projects and ideas from my learning journey.</p>
       </div>
 
       <div class="project-list">
 
-        <article class="project-card reveal">
+        <article class="project-card reveal" data-built="A responsive personal website with a typing intro, an animated background, three games, a working terminal, a chat assistant and a contact form that sends messages to my email.">
           <div class="project-meta">
             <span>PROJECT / 01</span>
             <span>PERSONAL WEBSITE</span>
@@ -389,7 +434,7 @@
         </article>
 
 
-        <article class="project-card reveal">
+        <article class="project-card reveal" data-built="Experiments with glow effects, scroll animations, interactive cards and smooth transitions that I used on this website.">
           <div class="project-meta">
             <span>PROJECT / 02</span>
             <span>DESIGN EXPERIMENT</span>
@@ -418,6 +463,9 @@
         </article>
 
 
+        <!-- TO ADD A REAL PROJECT: copy a project card above and add these to its <article> tag:
+             data-built="what it does"  data-problem="why you made it"  data-learned="what you learned"
+             data-live="https://link-to-live-demo"  data-code="https://link-to-source-code" -->
         <article class="project-card project-coming reveal">
           <div class="project-meta">
             <span>PROJECT / 03</span>
@@ -448,12 +496,22 @@
     </section>
 
 
+    <!-- BIG MARQUEE -->
+    <div class="mega" aria-hidden="true">
+      <div class="mega-track mega-left">
+        <span>CREATIVE ✦ CURIOUS ✦ BUILDING ✦ LEARNING ✦ </span><span>CREATIVE ✦ CURIOUS ✦ BUILDING ✦ LEARNING ✦ </span>
+      </div>
+      <div class="mega-track mega-right accent">
+        <span>NO LIMITS ✦ JUST VIBES ✦ KEEP SHIPPING ✦ STAY HUNGRY ✦ </span><span>NO LIMITS ✦ JUST VIBES ✦ KEEP SHIPPING ✦ STAY HUNGRY ✦ </span>
+      </div>
+    </div>
+
     <!-- GAMES SECTION -->
-    <section class="section games-section" id="games">
+    <section class="section games-section" id="games" aria-labelledby="games-title">
 
       <div class="section-heading reveal">
         <p class="eyebrow">04 / PLAY TIME</p>
-        <h2>Take a <span class="gradient-text">break.</span></h2>
+        <h2 id="games-title">Take a <span class="gradient-text">break.</span></h2>
         <p>Three little games I built with JavaScript. Try to beat them!</p>
       </div>
 
@@ -506,11 +564,11 @@
 
 
     <!-- TERMINAL SECTION -->
-    <section class="section terminal-section" id="terminal">
+    <section class="section terminal-section" id="terminal" aria-labelledby="terminal-title">
 
       <div class="section-heading reveal">
         <p class="eyebrow">05 / DEVELOPER MODE</p>
-        <h2>Try my <span class="gradient-text">terminal.</span></h2>
+        <h2 id="terminal-title">Try my <span class="gradient-text">terminal.</span></h2>
         <p>Type a command and press Enter. Start with <b>help</b>.</p>
       </div>
 
@@ -527,11 +585,11 @@
 
 
     <!-- EDUCATION SECTION -->
-    <section class="section journey-section" id="education">
+    <section class="section journey-section" id="education" aria-labelledby="education-title">
 
       <div class="section-heading reveal">
         <p class="eyebrow">06 / THE JOURNEY SO FAR</p>
-        <h2>Always a <span class="gradient-text">student.</span></h2>
+        <h2 id="education-title">Always a <span class="gradient-text">student.</span></h2>
         <p>Education is the foundation. Curiosity takes it further.</p>
       </div>
 
@@ -559,12 +617,84 @@
     </section>
 
 
+    <!-- ROADMAP SECTION -->
+    <section class="section roadmap-section" id="roadmap" aria-labelledby="roadmap-title">
+
+      <div class="section-heading reveal">
+        <p class="eyebrow">07 / WHAT'S NEXT</p>
+        <h2 id="roadmap-title">My learning <span class="gradient-text">roadmap.</span></h2>
+        <p>Where I am now, and where I'm heading.</p>
+      </div>
+
+      <div class="timeline">
+        <div class="tl-item reveal">
+          <span class="tl-dot"></span>
+          <p class="card-label">NOW</p>
+          <h3>Building the basics</h3>
+          <p>Learning HTML, CSS and JavaScript, and practising with projects like this portfolio.</p>
+        </div>
+        <div class="tl-item reveal">
+          <span class="tl-dot"></span>
+          <p class="card-label">NEXT</p>
+          <h3>Levelling up</h3>
+          <p>Stronger JavaScript, responsive design and more interactive projects.</p>
+        </div>
+        <div class="tl-item reveal">
+          <span class="tl-dot"></span>
+          <p class="card-label">LATER</p>
+          <h3>Becoming a developer</h3>
+          <p>Exploring frameworks, backend ideas and bigger real-world projects.</p>
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- FAQ SECTION -->
+    <section class="section faq-section" id="faq" aria-labelledby="faq-title">
+
+      <div class="section-heading reveal">
+        <p class="eyebrow">08 / QUESTIONS</p>
+        <h2 id="faq-title">Quick <span class="gradient-text">answers.</span></h2>
+        <p>Things people often ask.</p>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item reveal">
+          <summary>Who is Aayush?</summary>
+          <p>A student at Oxford School with a curious mind and a growing passion for technology, web design and creative ideas.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>What is he learning?</summary>
+          <p>HTML, CSS and JavaScript, along with design, animation and digital experiences.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>How can I contact him?</summary>
+          <p>Use the contact form below, email aayushmarasini40@gmail.com, or message him on Instagram @aayushmarasini25.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>What is Aayush AI?</summary>
+          <p>The chat assistant in the bottom-right corner. It can talk about Aayush and this site, and it can look up general topics too.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>Can I play the games on my phone?</summary>
+          <p>Yes! Snake has on-screen arrow buttons, and Tic-Tac-Toe and Memory work with a tap.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>Can I change the website color?</summary>
+          <p>Yes. Tap the colored dots in the bottom-left corner, or ask Aayush AI to change the theme.</p>
+        </details>
+      </div>
+
+    </section>
+
+
     <!-- CONTACT SECTION -->
-    <section class="section contact-section" id="contact">
+    <section class="section contact-section" id="contact" aria-labelledby="contact-title">
 
       <div class="contact-top reveal">
-        <p class="eyebrow">07 / SAY HELLO</p>
-        <h2>Have something<br>in <span class="gradient-text">mind?</span></h2>
+        <p class="eyebrow">09 / SAY HELLO</p>
+        <h2 id="contact-title">Have something<br>in <span class="gradient-text">mind?</span></h2>
         <p>I'd be happy to hear from you. Send a message or find me online.</p>
       </div>
 
@@ -587,7 +717,7 @@
           </a>
 
           <a class="contact-link"
-             href="mailto:aayushmarasini40@gmail.com">
+             href="mailto:aayushmarasini40@gmail.com?subject=Hello%20Aayush">
             <span>EMAIL</span>
             <strong>aayushmarasini40@gmail.com ↗</strong>
           </a>
@@ -610,11 +740,11 @@
                  value="New message from Aayush's portfolio">
 
           <label for="contactName">Your name</label>
-          <input id="contactName" type="text" name="name"
+          <input id="contactName" type="text" name="name" autocomplete="name"
                  placeholder="Name" required>
 
           <label for="contactEmail">Email address</label>
-          <input id="contactEmail" type="email" name="email"
+          <input id="contactEmail" type="email" name="email" autocomplete="email"
                  placeholder="you@example.com" required>
 
           <label for="contactMessage">Your message</label>
@@ -626,6 +756,8 @@
                   type="submit">
             Send message <span>↗</span>
           </button>
+
+          <p class="form-note">I only use your details to reply to your message.</p>
 
           <p class="form-status" id="formStatus"
              role="status" aria-live="polite"></p>
@@ -649,7 +781,7 @@
       <div class="ai-log" id="aiLog" role="log" aria-live="polite"></div>
       <div class="ai-chips" id="aiChips"></div>
       <form class="ai-form" id="aiForm">
-        <input id="aiInput" type="text" maxlength="300" autocomplete="off" placeholder="Ask Aayush AI anything..." aria-label="Message Aayush AI">
+        <input id="aiInput" type="text" maxlength="300" autocomplete="off" placeholder="Ask me anything..." aria-label="Message Aayush AI">
         <button type="submit" aria-label="Send message">↗</button>
       </form>
     </section>
@@ -660,6 +792,10 @@
       <button type="button" data-theme="green" style="--c:#4ade80" title="Green" aria-label="Green theme"></button>
       <button type="button" data-theme="orange" style="--c:#fb923c" title="Orange" aria-label="Orange theme"></button>
       <button type="button" data-theme="purple" style="--c:#c084fc" title="Purple" aria-label="Purple theme"></button>
+      <span class="dock-sep" aria-hidden="true"></span>
+      <button class="dock-text" id="playBtn" type="button" title="Play with the background: click to change mode">BG: Float</button>
+      <span class="dock-sep" aria-hidden="true"></span>
+      <button class="dock-text" id="presentBtn" type="button" aria-pressed="false" title="Hide games, terminal and chat for a formal view">Presentation</button>
     </div>
 
     <!-- FOOTER -->
@@ -672,11 +808,23 @@
         <strong>Aayush Marasini</strong>.
       </p>
 
+      <button class="print-btn" id="printBtn" type="button">SAVE AS PDF ↓</button>
+
       <a href="#home" class="back-top">BACK TO TOP ↑</a>
+
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#games">Games</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
 
       <small>
         © <span id="year"></span> Aayush Marasini.
-        All rights reserved.
+        All rights reserved. Anonymous visit counter, no personal data.
       </small>
 
     </footer>
